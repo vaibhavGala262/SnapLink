@@ -25,5 +25,6 @@ EXPOSE 8080
 
 # Build the application
 RUN ./mvnw package -DskipTests && mv target/*.jar app.jar
+ENV JAVA_TOOL_OPTIONS="-Xmx300m -Xms128m -XX:MaxMetaspaceSize=128m -Xss512k -XX:+UseSerialGC -XX:TieredStopAtLevel=1"
 CMD ["java", "-jar", "app.jar"]
 
